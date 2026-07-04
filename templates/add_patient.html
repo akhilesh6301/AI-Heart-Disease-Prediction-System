@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Patient</title>
+</head>
+<body>
+
+<h2>Add Patient</h2>
+
+<form method="POST">
+
+    <label>Patient Name</label><br>
+    <input type="text" name="patient_name" required><br><br>
+
+    <label>Age</label><br>
+    <input type="number" name="age" required><br><br>
+
+    <label>Gender</label><br>
+    <select name="gender">
+        <option>Male</option>
+        <option>Female</option>
+    </select><br><br>
+
+    <label>Blood Pressure</label><br>
+    <input type="text" name="blood_pressure" required><br><br>
+
+    <label>Cholesterol</label><br>
+    <input type="number" name="cholesterol" required><br><br>
+
+    <label>Heart Rate</label><br>
+    <input type="number" name="heart_rate" required><br><br>
+
+    <label>Diabetes</label><br>
+    <select name="diabetes">
+        <option>Yes</option>
+        <option>No</option>
+    </select><br><br>
+
+    <label>Smoking</label><br>
+    <select name="smoking">
+        <option>Yes</option>
+        <option>No</option>
+    </select><br><br>
+
+    <label>Exercise</label><br>
+    <select name="exercise">
+        <option>Daily</option>
+        <option>Weekly</option>
+        <option>Rarely</option>
+    </select><br><br>
+
+    <label>Family History</label><br>
+    <select name="family_history">
+        <option>Yes</option>
+        <option>No</option>
+    </select><br><br>
+
+    <button type="submit">Save Patient</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Heart Disease AI Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <h3 class="text-white">❤️ Heart Disease AI Dashboard</h3>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <!-- Dashboard Cards -->
+    <!-- Dashboard Cards -->
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card shadow text-center border-primary">
+            <div class="card-body">
+                <h1>👤</h1>
+                <h5>Total Patients</h5>
+                <h2 class="text-primary">{{ total_patients }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center border-warning">
+            <div class="card-body">
+                <h1>🤖</h1>
+                <h5>Total Predictions</h5>
+                <h2 class="text-warning">{{ total_predictions }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center border-danger">
+            <div class="card-body">
+                <h1>🔴</h1>
+                <h5>High Risk</h5>
+                <h2 class="text-danger">{{ high_risk }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center border-success">
+            <div class="card-body">
+                <h1>🟢</h1>
+                <h5>Low Risk</h5>
+                <h2 class="text-success">{{ low_risk }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ECG Cards -->
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+
+        <div class="card shadow text-center border-success">
+
+            <div class="card-body">
+
+                <h1>🫀</h1>
+
+                <h5>Normal ECG</h5>
+
+                <h2 class="text-success">
+                    {{ normal_ecg }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow text-center border-danger">
+
+            <div class="card-body">
+
+                <h1>🚨</h1>
+
+                <h5>Abnormal ECG</h5>
+
+                <h2 class="text-danger">
+                    {{ abnormal_ecg }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+    <!-- Navigation Buttons -->
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+
+        <a href="/add_patient" class="btn btn-success">
+            ➕ Add Patient
+        </a>
+
+        <a href="/view_patients" class="btn btn-primary">
+            📋 View Patients
+        </a>
+
+        <a href="/smart_predict" class="btn btn-warning">
+           🤖 Smart AI Prediction
+          </a>
+
+        <a href="/ecg_predict" class="btn btn-dark">
+           🫀 ECG Analysis
+        </a>
+
+        <a href="/prediction_history" class="btn btn-info">
+            📊 Prediction History
+        </a>
+
+        <a href="/" class="btn btn-danger">
+            🚪 Logout
+        </a>
+
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Pie Chart -->
+    <h3 class="text-center mb-4">📊 Prediction Statistics</h3>
+
+    <div style="width:400px; margin:auto;">
+        <canvas id="predictionChart"></canvas>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Recent Predictions -->
+    <h3 class="mb-4">📋 Recent Predictions</h3>
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+              <th>Patient Name</th>
+              <th>Age</th>
+              <th>Heart Prediction</th>
+              <th>ECG Result</th>
+              <th>Confidence</th>
+              <th>Date</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+{% for row in recent_predictions %}
+
+<tr>
+
+    <td>{{ row.patient_name }}</td>
+
+    <td>{{ row.age }}</td>
+
+    <td>
+        {% if row.prediction == "HIGH RISK" %}
+            <span class="badge bg-danger">{{ row.prediction }}</span>
+        {% else %}
+            <span class="badge bg-success">{{ row.prediction }}</span>
+        {% endif %}
+    </td>
+
+    <td>{{ row.ecg_result }}</td>
+
+    <td>{{ row.confidence }}%</td>
+
+    <td>{{ row.created_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+    </table>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('predictionChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+
+    labels: ['High Risk', 'Low Risk'],
+
+    datasets: [{
+
+    data: [
+    {{ high_risk }},
+    {{ low_risk }}
+  ],
+
+     backgroundColor: [
+      '#dc3545',
+        '#198754'
+            ]
+
+    }]
+
+ }
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+nav {
+    background: #2c3e50;
+    padding: 15px;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.button {
+    padding: 10px 20px;
+    margin: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
