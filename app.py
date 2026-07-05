@@ -464,15 +464,17 @@ def download_report():
     # Patient Details
     c.setFont("Helvetica", 12)
 
-    c.drawString(50, 760, f"Patient Name : {session.get('patient_name')}")
-    c.drawString(50, 740, f"Age : {session.get('age')}")
-    c.drawString(50, 720, f"Prediction : {session.get('result')}")
-    c.drawString(50, 700, f"Confidence : {session.get('confidence')} %")
+    c.drawString(50,760,f"Patient Name : {session.get('patient_name', 'N/A')}")
+    c.drawString(50,740,f"Age : {session.get('age', 'N/A')}")
+    c.drawString(50,720,f"Heart Prediction : {session.get('result', 'N/A')}")
+    c.drawString(50,700,f"Confidence : {session.get('confidence', 'N/A')} %")
+    c.drawString(50,680,f"ECG Result : {session.get('ecg_result', 'N/A')}")
+    c.drawString(50,650,f"Final Diagnosis : {session.get('final_result', 'N/A')}")
 
     # Recommendations
-    c.drawString(50, 660, "Doctor Recommendation:")
+    c.drawString(50, 610, "Doctor Recommendation:")
 
-    y = 640
+    y = 590
 
     recommendations = session.get('recommendation', [])
 
@@ -582,7 +584,6 @@ def smart_predict():
         if prediction[0] == 1:
 
             result = "❤️ HIGH RISK"
-
             color = "danger"
 
             recommendation = [
@@ -595,7 +596,6 @@ def smart_predict():
         else:
 
             result = "💚 LOW RISK"
-
             color = "success"
 
             recommendation = [
@@ -641,50 +641,56 @@ def smart_predict():
         if result == "❤️ HIGH RISK" and ecg_result == "🫀 Abnormal ECG":
 
             final_result = "🚨 VERY HIGH POSSIBILITY OF HEART DISEASE"
-
             final_color = "danger"
 
         elif result == "❤️ HIGH RISK":
 
             final_result = "⚠️ HIGH RISK - Further Medical Examination Required"
-
             final_color = "warning"
 
         elif ecg_result == "🫀 Abnormal ECG":
 
             final_result = "⚠️ ECG Abnormality Detected - Consult Cardiologist"
-
             final_color = "warning"
 
         else:
 
             final_result = "✅ HEART APPEARS HEALTHY"
-
             final_color = "success"
-          # ---------------- SAVE TO DATABASE ----------------
 
-            conn = get_db_connection()
-            cursor = conn.cursor()
+        # ---------------- SAVE TO DATABASE ----------------
 
-            cursor.execute("""
-            INSERT INTO predictions
-            (patient_name, age, prediction, confidence, ecg_result, final_diagnosis)
-            VALUES (%s,%s,%s,%s,%s,%s)
-            """,
-            (
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+        INSERT INTO predictions
+        (patient_name, age, prediction, confidence, ecg_result, final_diagnosis)
+        VALUES (%s,%s,%s,%s,%s,%s)
+        """,
+        (
             patient_name,
             int(features[0]),
             result,
             confidence,
             ecg_result,
             final_result
-           ))
+        ))
 
-            conn.commit()
+        conn.commit()
 
-            cursor.close()
-            conn.close()
-            
+        cursor.close()
+        conn.close()
+
+        # ---------------- SAVE TO SESSION ----------------
+
+        session['patient_name'] = patient_name
+        session['age'] = int(features[0])
+        session['result'] = result
+        session['confidence'] = confidence
+        session['recommendation'] = recommendation
+        session['ecg_result'] = ecg_result
+        session['final_result'] = final_result
 
         return render_template(
             "smart_predict.html",
@@ -698,7 +704,6 @@ def smart_predict():
         )
 
     return render_template("smart_predict.html")
-
 # ---------------- RUN APPLICATION ----------------
 if __name__ == "__main__":
     app.run(debug=True)
